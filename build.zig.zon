@@ -16,19 +16,13 @@
             .url = "git+https://github.com/kristoff-it/mime#a2ed0cba3b1463217168034ffed8c1604e72598d",
             .hash = "mime-3.0.0-zwmL--0gAAByELrj57sRm2EFBRzjKLFrMgHQcs7sFZev",
         },
-        .wuffs = .{
-            .url = "git+https://github.com/allyourcodebase/wuffs#b410781f44698b221fb7c996323563f260eae944",
-            .hash = "wuffs-0.4.0-alpha.9+3837.20240914-3CHJgY8LAADtPnOWAFD0GgnP0MKcB9XPGy_WXENdJC6S",
-        },
+        .wuffs = .{ .path = "vendor/wuffs" },
         .frameworks = .{
             .url = "git+https://code.hexops.org/hexops/xcode-frameworks.git#8a1cfb373587ea4c9bb1468b7c986462d8d4e10e",
             .hash = "N-V-__8AALShqgXkvqYU6f__FrA22SMWmi2TXCJjNTO1m8XJ",
             .lazy = true,
         },
-        .superhtml = .{
-            .url = "git+https://github.com/kristoff-it/superhtml#b00f3d25e7e8103d18c08961ca39be7c282923ed",
-            .hash = "superhtml-0.7.1-Y7MdPL6bJgC9-jD4-EKen7iR9BOO6PGeWNQVlpWa-8Xx",
-        },
+        .superhtml = .{ .path = "vendor/superhtml" },
         .zeit = .{
             .url = "git+https://github.com/rockorager/zeit#ed64c36035fe44d6372c20cbcd447b0090687167",
             .hash = "zeit-0.10.0-dev-5I6bk4i0AgANIwpoMN_iBL-OGEpyDuInvQLfrPe_FVb1",
@@ -41,10 +35,7 @@
             .url = "git+https://github.com/kristoff-it/ziggy#7fc62a537ba3e3a84287025b5b794e0cfaadef2f",
             .hash = "ziggy-0.3.0-kTg8v_OsCAAdLrIXVYVI-z4bNEm5bBy_m13uu4Uy_2mb",
         },
-        .supermd = .{
-            .url = "git+https://github.com/kristoff-it/supermd#d294f18f05b9f8ca908bbbe3778ae313ace629de",
-            .hash = "supermd-0.1.0-3Mco3FK_WADp-glLo0rNAfyuvGa2ksQZD9bY44TxrZ-Q",
-        },
+        .supermd = .{ .path = "vendor/supermd" },
         .translate_c = .{
             .url = "git+https://codeberg.org/ziglang/translate-c?ref=zig-0.17.x#cfac21f3199b2b02ce3fd7db652aa456421fe4ab",
             .hash = "translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx",
