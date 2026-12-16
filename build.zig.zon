@@ -49,6 +49,10 @@
             .url = "git+https://github.com/zinecooties/flow-syntax#304166f9908d1d3624fe27ef84310e541f237480",
             .hash = "flow_syntax-0.7.2-X8jOoSdxAgCQHDh5wJn0M8RLztPa9Qu8qtfYriIMsLzX",
         },
+        .pikchresque = .{
+            .url = "git+https://github.com/zinecooties/pikchresque#09b621ec10089847481756c3ab6030727329cc1b",
+            .hash = "pikchresque-0.1.2-IEjn7obDFQBpYRVjAapkuay8uiwSoxBsOCfoS8OAuTSA",
+        },
     },
     .paths = .{
         "build.zig",

@@ -173,6 +173,13 @@ content/index.smd:43:1: error: missing site asset
 |    ![](bad.jpg) // wrong
 |    ^^^^^^^^^^^^
 
+content/diagram.smd:7:1: error: invalid Pikchr diagram
+/*    1 */  box "unfinished
+               ^^^^^^^^^^^^
+ERROR: unrecognized token
+|    ```=pikchr
+|    ^^^^^^^^^^^
+
 content/other.smd:19:1: error: unknown language code
 |    ```zig++ wrong
 |    ^^^^^^^^^^^^^^^
@@ -197,6 +204,7 @@ content/other.smd:22:1: error: unknown language code
     content/other.smd
     content/ids.smd
     content/heading.smd
+    content/diagram.smd
     content/code.smd
     content/date.smd
 ],

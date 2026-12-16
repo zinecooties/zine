@@ -6,6 +6,7 @@ const Writer = std.Io.Writer;
 const builtin = @import("builtin");
 const options = @import("options");
 const supermd = @import("supermd");
+const Node = supermd.Node;
 const superhtml = @import("superhtml");
 const ziggy = @import("ziggy");
 const tracy = @import("tracy");
@@ -22,6 +23,7 @@ const PathName = PathTable.PathName;
 const Variant = @import("Variant.zig");
 const Template = @import("Template.zig");
 const highlight = @import("highlight.zig");
+const pikchresque = @import("pikchresque");
 const main = @import("main.zig");
 const gpa = main.gpa;
 const wuffs = @import("wuffs.zig");
@@ -320,6 +322,35 @@ fn analyzeFrontmatter(page_arena: Allocator, p: *Page) error{OutOfMemory}!void {
     }
 }
 
+fn analyzePikchr(
+    page: *Page,
+    page_arena: Allocator,
+    node: Node,
+    source: []const u8,
+) error{OutOfMemory}!void {
+    // Keep only the SVG or diagnostic for the lifetime of the page.
+    const diagram = try pikchresque.pikchr(gpa, source, "pikchr", .{
+        .plaintext_errors = true,
+    });
+    defer diagram.deinit(gpa);
+    if (!diagram.ok()) {
+        const message = try std.fmt.allocPrint(
+            page_arena,
+            "invalid Pikchr diagram\n{s}",
+            .{std.mem.trimEnd(u8, diagram.svg, "\n")},
+        );
+        try page._analysis.page.append(page_arena, .{
+            .node = node,
+            .kind = .{ .invalid_pikchr = message },
+        });
+        return;
+    }
+    try page._analysis.diagrams.putNoClobber(page_arena, node, .{
+        .svg = try page_arena.dupe(u8, diagram.svg),
+        .width = diagram.width,
+    });
+}
+
 fn analyzeContent(
     io: Io,
     page_arena: Allocator,
@@ -344,7 +375,9 @@ fn analyzeContent(
             var fence_it = std.mem.tokenizeScalar(u8, fence_info, ' ');
             const lang = fence_it.next() orelse break :blk;
 
-            if (!languageExists(lang)) {
+            if (std.mem.eql(u8, lang, "=pikchr")) {
+                try analyzePikchr(page, page_arena, n, n.literal() orelse "");
+            } else if (!languageExists(lang)) {
                 try errors.append(page_arena, .{
                     .node = n,
                     .kind = .{
@@ -473,7 +506,8 @@ fn analyzeContent(
                     .unlimited,
                 ) catch |err| fatal.file(path, err);
 
-                if (!languageExists(code.language)) {
+                const is_pikchr = std.mem.eql(u8, code.language orelse "", "=pikchr");
+                if (!is_pikchr and !languageExists(code.language)) {
                     try errors.append(page_arena, .{
                         .node = n,
                         .kind = .{
@@ -502,6 +536,7 @@ fn analyzeContent(
                     break :blk src[slice_start..];
                 } else src;
 
+                if (is_pikchr) try analyzePikchr(page, page_arena, n, snippet);
                 directive.kind.code.src = .{ .url = snippet };
             },
 

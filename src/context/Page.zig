@@ -11,6 +11,8 @@ const builtin = @import("builtin");
 const ziggy = @import("ziggy");
 const scripty = @import("scripty");
 const supermd = @import("supermd");
+const Node = supermd.Node;
+const AutoHashMapUnmanaged = std.AutoHashMapUnmanaged;
 const utils = @import("utils.zig");
 const tracy = @import("tracy");
 const root = @import("../root.zig");
@@ -109,6 +111,7 @@ _parse: struct {
 _analysis: struct {
     frontmatter: std.ArrayList(FrontmatterAnalysisError) = .empty,
     page: std.ArrayList(PageAnalysisError) = .empty,
+    diagrams: AutoHashMapUnmanaged(Node, Diagram) = .empty,
 } = .{},
 
 // Valid if analysis contains no errors and build mode == .memory
@@ -120,6 +123,12 @@ _render: struct {
         errors: []const u8,
     },
 } = undefined,
+
+/// Rendered once during analysis, shared by all outputs of this page.
+pub const Diagram = struct {
+    svg: []const u8,
+    width: u32,
+};
 
 pub const PageAnalysisError = struct {
     node: supermd.Node,
@@ -146,6 +155,7 @@ pub const PageAnalysisError = struct {
         unknown_language: struct {
             lang: []const u8,
         },
+        invalid_pikchr: []const u8,
         unknown_ref: struct {
             ref: []const u8,
         },
@@ -158,6 +168,7 @@ pub const PageAnalysisError = struct {
             .resource_kind_mismatch => "wrong resource kind",
             .unknown_page => "unknown page",
             .unknown_language => "unknown language code",
+            .invalid_pikchr => |message| message,
             .unknown_alternative => "unknown alternative",
             .unknown_ref => "unknown ref",
             .missing_asset => |ma| switch (ma.kind) {

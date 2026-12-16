@@ -356,6 +356,10 @@ pub fn build(b: *std.Build) !void {
     zine_mod.addImport("tracy", tracy.module("tracy"));
     zine_mod.addImport("mime", mime.module("mime"));
     zine_mod.addImport("wuffs", wuffs.module("wuffs"));
+    zine_mod.addImport("pikchresque", b.dependency("pikchresque", .{
+        .target = target,
+        .optimize = optimize,
+    }).module("pikchresque"));
     if (highlight) {
         zine_mod.addImport("syntax", syntax.module("syntax"));
         zine_mod.addImport("treez", treez);
@@ -674,6 +678,10 @@ fn setupReleaseStep(
         zine_exe_release.root_module.addImport("tracy", tracy.module("tracy"));
         zine_exe_release.root_module.addImport("mime", mime.module("mime"));
         zine_exe_release.root_module.addImport("wuffs", wuffs.module("wuffs"));
+        zine_exe_release.root_module.addImport("pikchresque", b.dependency("pikchresque", .{
+            .target = target,
+            .optimize = optimize,
+        }).module("pikchresque"));
 
         switch (target.result.os.tag) {
             else => @panic("target must be added to build.zig"),

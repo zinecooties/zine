@@ -1,0 +1,8 @@
+---
+.title = "Pikchr diagnostics",
+.date = .date("2020-07-06T00:00:00"),
+.layout = "index.shtml",
+---
+```=pikchr
+box "unfinished
+```

@@ -8,6 +8,7 @@ const tracy = @import("tracy");
 const root = @import("../root.zig");
 const highlight = @import("../highlight.zig");
 const context = @import("../context.zig");
+const Diagram = context.Page.Diagram;
 const StringTable = @import("../StringTable.zig");
 const PathTable = @import("../PathTable.zig");
 const Path = PathTable.Path;
@@ -139,6 +140,12 @@ pub fn html(
                 if (node.parent()) |p|
                     if (p.parent()) |gp|
                         if (gp.listIsTight()) continue;
+
+                // A standalone diagram directive already renders a block.
+                if (node.firstChild()) |child| {
+                    if (child.nextSibling() == null and
+                        page._analysis.diagrams.contains(child)) continue;
+                }
 
                 switch (ev.dir) {
                     .enter => {
@@ -313,7 +320,10 @@ pub fn html(
                             var fence_it = std.mem.tokenizeScalar(u8, fence_info, ' ');
                             const lang_name = fence_it.next().?;
 
-                            if (std.mem.eql(u8, lang_name, "=html")) {
+                            if (page._analysis.diagrams.get(node)) |diagram| {
+                                try renderPikchr(w, diagram, code);
+                                continue;
+                            } else if (std.mem.eql(u8, lang_name, "=html")) {
                                 try w.writeAll(code);
                                 continue;
                             } else if (std.mem.eql(u8, lang_name, "=mathtex")) {
@@ -411,6 +421,32 @@ pub fn html(
     if (open_div) {
         try w.writeAll("</div>");
     }
+}
+
+fn renderPikchr(
+    w: *Writer,
+    diagram: Diagram,
+    source: []const u8,
+) Writer.Error!void {
+    try w.writeAll(
+        \\<div class="pikchr-diagram" tabindex="0" role="button" aria-pressed="false"
+        \\ title="Option-click or Alt-click to toggle Pikchr source"
+        \\ onkeydown="if (event.key === 'Enter' || event.key === ' ') {
+        \\   event.preventDefault();
+        \\   this.click();
+        \\ }"
+        \\ onclick="if (event.altKey || event.detail === 0) {
+        \\   event.preventDefault();
+        \\   const [diagram, source] = this.children;
+        \\   diagram.hidden = source.hidden;
+        \\   source.hidden = !source.hidden;
+        \\   this.setAttribute('aria-pressed', diagram.hidden);
+        \\ }">
+    );
+    try w.print("<div style=\"max-width:{d}px\">{s}", .{ diagram.width, diagram.svg });
+    try w.print("</div><pre hidden><code class=\"pikchr\">{f}</code></pre></div>\n", .{
+        HtmlSafe{ .bytes = source },
+    });
 }
 
 fn renderDirective(
@@ -588,7 +624,9 @@ fn renderDirective(
             .enter => {
                 const caption = node.firstChild();
                 if (caption != null) try w.writeAll("<figure>");
-                if (std.mem.eql(u8, code.language orelse "", "=html")) {
+                if (page._analysis.diagrams.get(node)) |diagram| {
+                    try renderPikchr(w, diagram, code.src.?.url);
+                } else if (std.mem.eql(u8, code.language orelse "", "=html")) {
                     try w.writeAll(code.src.?.url);
                 } else if (std.mem.eql(u8, code.language orelse "", "=mathtex")) {
                     try w.writeAll("<script type=\"math/tex\"");

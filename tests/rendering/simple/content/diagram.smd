@@ -1,0 +1,13 @@
+---
+.title = "Pikchr",
+.date = .date("2020-07-06T00:00:00"),
+.layout = "index.shtml",
+---
+```=pikchr
+# Show <source> & "quotes" verbatim.
+box "A"
+arrow
+box "B"
+```
+
+[A separate diagram](<$code.siteAsset('example.pikchr').language('=pikchr')>)

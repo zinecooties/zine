@@ -71,6 +71,9 @@ jobs:
         run: |
           ../../../zig-out/bin/zine release --output="$RUNNER_TEMP/zine-smoke"
           test -s "$RUNNER_TEMP/zine-smoke/index.html"
+          cd ../simple
+          ../../../zig-out/bin/zine release --output="$RUNNER_TEMP/zine-simple"
+          diff -u snapshot/diagram/index.html "$RUNNER_TEMP/zine-simple/diagram/index.html"
 
       - name: Package binary and provenance
         run: |

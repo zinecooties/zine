@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Simple Test Website</title>
+	</head>
+	<body>
+		<h1>Pikchr</h1>
+		<div><div class="pikchr-diagram" tabindex="0" role="button" aria-pressed="false"
+ title="Option-click or Alt-click to toggle Pikchr source"
+ onkeydown="if (event.key === 'Enter' || event.key === ' ') {
+   event.preventDefault();
+   this.click();
+ }"
+ onclick="if (event.altKey || event.detail === 0) {
+   event.preventDefault();
+   const [diagram, source] = this.children;
+   diagram.hidden = source.hidden;
+   source.hidden = !source.hidden;
+   this.setAttribute('aria-pressed', diagram.hidden);
+ }"><div style="max-width:292px"><svg xmlns='http://www.w3.org/2000/svg' style='font-size:initial;' class="pikchr" id="pikchr-5f2b981850" role="img" viewBox="0 0 292.32 76.32">
+<style>
+#pikchr-5f2b981850 {
+._D {dominant-baseline:central}
+._T {fill:transparent}
+._tM {text-anchor:middle}
+color-scheme:light dark;
+._fc {fill:light-dark(rgb(0,0,0),rgb(206,206,206))}
+._fb {fill:light-dark(rgb(0,0,0),rgb(238,238,238))}
+._sa {stroke:light-dark(rgb(0,0,0),rgb(206,206,206))}
+}
+</style>
+<path class="box _T _sa" d="M2.16,74.16L110.16,74.16L110.16,2.16L2.16,2.16Z"  stroke-width="2.16" />
+<text class="box _fb _D _tM" x="56.16" y="38.16">A</text>
+<g class="arrow" >
+<polygon class="arrow _fc" points="182.16,38.16 170.64,42.48 170.64,33.84" />
+<path class="arrow _T _sa" d="M110.16,38.16L176.4,38.16"  stroke-width="2.16" />
+</g>
+<path class="box _T _sa" d="M182.16,74.16L290.16,74.16L290.16,2.16L182.16,2.16Z"  stroke-width="2.16" />
+<text class="box _fb _D _tM" x="236.16" y="38.16">B</text>
+</svg>
+</div><pre hidden><code class="pikchr"># Show &lt;source&gt; &amp; &quot;quotes&quot; verbatim.
+box &quot;A&quot;
+arrow
+box &quot;B&quot;
+</code></pre></div>
+<figure><div class="pikchr-diagram" tabindex="0" role="button" aria-pressed="false"
+ title="Option-click or Alt-click to toggle Pikchr source"
+ onkeydown="if (event.key === 'Enter' || event.key === ' ') {
+   event.preventDefault();
+   this.click();
+ }"
+ onclick="if (event.altKey || event.detail === 0) {
+   event.preventDefault();
+   const [diagram, source] = this.children;
+   diagram.hidden = source.hidden;
+   source.hidden = !source.hidden;
+   this.setAttribute('aria-pressed', diagram.hidden);
+ }"><div style="max-width:76px"><svg xmlns='http://www.w3.org/2000/svg' style='font-size:initial;' class="pikchr" id="pikchr-c406c694f2" role="img" viewBox="0 0 76.32 76.32">
+<style>
+#pikchr-c406c694f2 {
+._D {dominant-baseline:central}
+._T {fill:transparent}
+._tM {text-anchor:middle}
+color-scheme:light dark;
+._fb {fill:light-dark(rgb(0,0,0),rgb(238,238,238))}
+._sa {stroke:light-dark(rgb(0,0,0),rgb(206,206,206))}
+}
+</style>
+<circle class="circle _T _sa" cx="38.16" cy="38.16" r="36"  stroke-width="2.16" />
+<text class="circle _fb _D _tM" x="38.16" y="38.16">C</text>
+</svg>
+</div><pre hidden><code class="pikchr">circle &quot;C&quot;
+</code></pre></div>
+
+<figcaption>A separate diagram</figcaption></figure></div>
+	</body>
+</html>
