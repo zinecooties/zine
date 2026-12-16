@@ -128,6 +128,7 @@ _render: struct {
 pub const Diagram = struct {
     svg: []const u8,
     width: u32,
+    scheme: ?enum { light, dark },
 };
 
 pub const PageAnalysisError = struct {

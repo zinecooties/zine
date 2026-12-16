@@ -11,3 +11,11 @@ box "B"
 ```
 
 [A separate diagram](<$code.siteAsset('example.pikchr').language('=pikchr')>)
+
+```=pikchr --single-color
+box "Light" fill red
+```
+
+[](<$code.siteAsset('example.pikchr').language('=pikchr --single-color --dark-mode --classic-colorspace').title('Classic & dark')>)
+
+[](<$code.siteAsset('example.pikchr').language('=pikchr --single-color --dark-mode')>)

@@ -312,16 +312,10 @@ pub fn html(
                 .enter => {
                     if (node.literal()) |code| {
                         const fence_info = node.fenceInfo() orelse "";
-                        if (std.mem.trim(u8, fence_info, " \n").len == 0) {
-                            try w.print("<pre><code>{f}</code></pre>", .{
-                                HtmlSafe{ .bytes = code },
-                            });
-                        } else {
-                            var fence_it = std.mem.tokenizeScalar(u8, fence_info, ' ');
-                            const lang_name = fence_it.next().?;
-
+                        var fence_it = std.mem.tokenizeAny(u8, fence_info, " \t");
+                        if (fence_it.next()) |lang_name| {
                             if (page._analysis.diagrams.get(node)) |diagram| {
-                                try renderPikchr(w, diagram, code);
+                                try renderPikchr(w, diagram, code, null);
                                 continue;
                             } else if (std.mem.eql(u8, lang_name, "=html")) {
                                 try w.writeAll(code);
@@ -355,6 +349,10 @@ pub fn html(
                             }
 
                             try w.writeAll("</code></pre>\n");
+                        } else {
+                            try w.print("<pre><code>{f}</code></pre>", .{
+                                HtmlSafe{ .bytes = code },
+                            });
                         }
                     }
                 },
@@ -427,9 +425,12 @@ fn renderPikchr(
     w: *Writer,
     diagram: Diagram,
     source: []const u8,
+    title: ?[]const u8,
 ) Writer.Error!void {
+    try w.writeAll("<div class=\"pikchr-diagram\" tabindex=\"0\" role=\"button\" aria-pressed=\"false\"");
+    if (title) |label| try w.print(" aria-label=\"{f}\"", .{HtmlSafe{ .bytes = label }});
+    try w.writeByte('\n');
     try w.writeAll(
-        \\<div class="pikchr-diagram" tabindex="0" role="button" aria-pressed="false"
         \\ title="Option-click or Alt-click to toggle Pikchr source"
         \\ onkeydown="if (event.key === 'Enter' || event.key === ' ') {
         \\   event.preventDefault();
@@ -443,7 +444,9 @@ fn renderPikchr(
         \\   this.setAttribute('aria-pressed', diagram.hidden);
         \\ }">
     );
-    try w.print("<div style=\"max-width:{d}px\">{s}", .{ diagram.width, diagram.svg });
+    try w.writeAll("<div");
+    if (diagram.scheme) |scheme| try w.print(" data-pikchr-scheme=\"{s}\"", .{@tagName(scheme)});
+    try w.print(" style=\"max-width:{d}px\">{s}", .{ diagram.width, diagram.svg });
     try w.print("</div><pre hidden><code class=\"pikchr\">{f}</code></pre></div>\n", .{
         HtmlSafe{ .bytes = source },
     });
@@ -625,7 +628,7 @@ fn renderDirective(
                 const caption = node.firstChild();
                 if (caption != null) try w.writeAll("<figure>");
                 if (page._analysis.diagrams.get(node)) |diagram| {
-                    try renderPikchr(w, diagram, code.src.?.url);
+                    try renderPikchr(w, diagram, code.src.?.url, directive.title);
                 } else if (std.mem.eql(u8, code.language orelse "", "=html")) {
                     try w.writeAll(code.src.?.url);
                 } else if (std.mem.eql(u8, code.language orelse "", "=mathtex")) {

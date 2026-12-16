@@ -327,11 +327,33 @@ fn analyzePikchr(
     page_arena: Allocator,
     node: Node,
     source: []const u8,
+    flags: []const u8,
 ) error{OutOfMemory}!void {
+    var opts: pikchresque.PikOptions = .{ .plaintext_errors = true };
+    var args = std.mem.tokenizeAny(u8, flags, " \t");
+    while (args.next()) |arg| {
+        if (std.mem.eql(u8, arg, "--single-color")) {
+            opts.single_color = true;
+        } else if (std.mem.eql(u8, arg, "--dark-mode")) {
+            opts.dark_mode = true;
+        } else if (std.mem.eql(u8, arg, "--classic-colorspace")) {
+            opts.classic_colorspace = true;
+        } else {
+            const message = try std.fmt.allocPrint(
+                page_arena,
+                "unknown Pikchr option: {s}",
+                .{arg},
+            );
+            try page._analysis.page.append(page_arena, .{
+                .node = node,
+                .kind = .{ .invalid_pikchr = message },
+            });
+            return;
+        }
+    }
+
     // Keep only the SVG or diagnostic for the lifetime of the page.
-    const diagram = try pikchresque.pikchr(gpa, source, "pikchr", .{
-        .plaintext_errors = true,
-    });
+    const diagram = try pikchresque.pikchr(gpa, source, "pikchr", opts);
     defer diagram.deinit(gpa);
     if (!diagram.ok()) {
         const message = try std.fmt.allocPrint(
@@ -348,6 +370,7 @@ fn analyzePikchr(
     try page._analysis.diagrams.putNoClobber(page_arena, node, .{
         .svg = try page_arena.dupe(u8, diagram.svg),
         .width = diagram.width,
+        .scheme = if (!opts.single_color) null else if (opts.dark_mode) .dark else .light,
     });
 }
 
@@ -372,11 +395,11 @@ fn analyzeContent(
     outer: while (current) |n| : (current = n.next(ast.md.root)) {
         if (n.nodeType() == .CODE_BLOCK) blk: {
             const fence_info = n.fenceInfo() orelse break :blk;
-            var fence_it = std.mem.tokenizeScalar(u8, fence_info, ' ');
+            var fence_it = std.mem.tokenizeAny(u8, fence_info, " \t");
             const lang = fence_it.next() orelse break :blk;
 
             if (std.mem.eql(u8, lang, "=pikchr")) {
-                try analyzePikchr(page, page_arena, n, n.literal() orelse "");
+                try analyzePikchr(page, page_arena, n, n.literal() orelse "", fence_it.rest());
             } else if (!languageExists(lang)) {
                 try errors.append(page_arena, .{
                     .node = n,
@@ -506,7 +529,8 @@ fn analyzeContent(
                     .unlimited,
                 ) catch |err| fatal.file(path, err);
 
-                const is_pikchr = std.mem.eql(u8, code.language orelse "", "=pikchr");
+                var info = std.mem.tokenizeAny(u8, code.language orelse "", " \t");
+                const is_pikchr = std.mem.eql(u8, info.next() orelse "", "=pikchr");
                 if (!is_pikchr and !languageExists(code.language)) {
                     try errors.append(page_arena, .{
                         .node = n,
@@ -536,7 +560,7 @@ fn analyzeContent(
                     break :blk src[slice_start..];
                 } else src;
 
-                if (is_pikchr) try analyzePikchr(page, page_arena, n, snippet);
+                if (is_pikchr) try analyzePikchr(page, page_arena, n, snippet, info.rest());
                 directive.kind.code.src = .{ .url = snippet };
             },
 

@@ -180,6 +180,10 @@ ERROR: unrecognized token
 |    ```=pikchr
 |    ^^^^^^^^^^^
 
+content/diagram.smd:11:1: error: unknown Pikchr option: --typo
+|    ```=pikchr --typo
+|    ^^^^^^^^^^^^^^^^^^
+
 content/other.smd:19:1: error: unknown language code
 |    ```zig++ wrong
 |    ^^^^^^^^^^^^^^^

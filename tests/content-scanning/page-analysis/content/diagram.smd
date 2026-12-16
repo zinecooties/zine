@@ -6,3 +6,7 @@
 ```=pikchr
 box "unfinished
 ```
+
+```=pikchr --typo
+box
+```
