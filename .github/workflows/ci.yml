@@ -14,8 +14,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     env:
-      ZIG_VERSION: 0.17.0-dev.2127+e90365cd5
-      ZIG_SHA256: 719f5612fddb58eefc33735696e3b53400f2794e2b5324796dc4f94e12fd5f05
+      ZIG_VERSION: 0.17.1
+      ZIG_SHA256: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
       - name: Install verified Zig compiler
         run: |
           archive="zig-x86_64-linux-$ZIG_VERSION.tar.xz"
-          curl --fail --location --retry 3 "https://ziglang.org/builds/$archive" -o "$RUNNER_TEMP/$archive"
+          curl --fail --location --retry 3 "https://ziglang.org/download/$ZIG_VERSION/$archive" -o "$RUNNER_TEMP/$archive"
           echo "$ZIG_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check
           tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/zig-x86_64-linux-$ZIG_VERSION" >> "$GITHUB_PATH"

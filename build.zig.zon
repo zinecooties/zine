@@ -2,7 +2,7 @@
     .name = .zine,
     .version = "0.14.0-dev",
     .fingerprint = 0xa466bcb520a7eea2,
-    .minimum_zig_version = "0.17.0-dev.2338+b46a7f3a2",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .scripty = .{
             .url = "git+https://github.com/kristoff-it/scripty#48006feaa0d75fd3548ae222d47c0ee9bf9f0a7a",
@@ -34,20 +34,20 @@
             .hash = "translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx",
         },
         .wuffs = .{
-            .url = "git+https://github.com/zinecooties/wuffs#3be4c32535d1f88f8c5d6f834506b0e5f1c340b7",
-            .hash = "wuffs-0.4.0-alpha.9+3837.20240914-3CHJgY8LAAAieltfwL0gQT_SXn3ZClSuZua5MKgFkGST",
+            .url = "git+https://github.com/zinecooties/wuffs#2fe75c95015cedbc3133f83b42d16c0991bcae30",
+            .hash = "wuffs-0.4.0-alpha.9+3837.20240914-3CHJgZ4LAACxY0FSf37n5jLU27YceSblSVYy6xWMKrq8",
         },
         .superhtml = .{
-            .url = "git+https://github.com/zinecooties/superhtml#bf16df739754f36d565a6955b7e1fcdeaa79c3ac",
-            .hash = "superhtml-0.7.0-Y7MdPMyoJgDTwX9C3KMJkUJqnJ5e7QWR9h402svd7cIl",
+            .url = "git+https://github.com/zinecooties/superhtml#f94a0beabab170ea4aaeedacb1d4cb9aee85c9d5",
+            .hash = "superhtml-0.7.1-Y7MdPB6gJgBUJq3bs64EAlhZ3SvjALo7izhOUakwduio",
         },
         .supermd = .{
-            .url = "git+https://github.com/zinecooties/supermd#5e856dd9dae9789da7545c94992cee4a66b80f40",
-            .hash = "supermd-0.1.0-3Mco3Ga5WAAM8Hr1XYqULjCxVBDunz1bKF618wfClpbx",
+            .url = "git+https://github.com/zinecooties/supermd#a920312425f598e4258516b585a0a5ad16c3c705",
+            .hash = "supermd-0.1.0-3Mco3GK5WACOOlJpVUzT0yRITlHymE11onjJ9mgFyEg1",
         },
         .flow_syntax = .{
-            .url = "git+https://github.com/zinecooties/flow-syntax#ea1399ed4c05882dc64c456c684b3bedcbdf3650",
-            .hash = "flow_syntax-0.7.2-X8jOoQufAQC41hCocG3gW7gI6zttnORoz_Fq1ofZzVaN",
+            .url = "git+https://github.com/zinecooties/flow-syntax#304166f9908d1d3624fe27ef84310e541f237480",
+            .hash = "flow_syntax-0.7.2-X8jOoSdxAgCQHDh5wJn0M8RLztPa9Qu8qtfYriIMsLzX",
         },
     },
     .paths = .{

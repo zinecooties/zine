@@ -179,6 +179,7 @@ pub fn run(
         CaptureContext.capture,
         syntax.AcceptAll(CaptureContext),
         null,
+        1,
     ) catch |err| switch (err) {
         error.Stop, error.OutOfMemory => return error.OutOfMemory,
         else => return error.Unknown,
